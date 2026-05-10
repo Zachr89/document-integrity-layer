@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="stats">
+    <div class="stat-card">
+        <div class="stat-value">{{ total_violations }}</div>
+        <div class="stat-label">Total Violations</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-value">{{ scans_by_file|length }}</div>
+        <div class="stat-label">Files Scanned</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-value">Premium</div>
+        <div class="stat-label">Account Status</div>
+    </div>
+</div>
+
+<h2 style="margin-bottom: 1rem; color: #00ff88;">Recent Violations</h2>
+
+{% if scans_by_file %}
+    {% for file_path, violations in scans_by_file.items() %}
+    <div class="card">
+        <h3 style="color: #fff; margin-bottom: 1rem;">{{ file_path }}</h3>
+        {% for violation in violations %}
+        <div class="violation {{ violation.severity }}">
+            <span class="severity {{ violation.severity }}">{{ violation.severity }}</span>
+            <strong style="margin-left: 1rem;">{{ violation.violation_type.replace('_', ' ').title() }}</strong>
+            <p style="margin-top: 0.5rem;">{{ violation.message }}</p>
+            {% if violation.details %}
+            <p style="color: #888; font-size: 0.9rem; margin-top: 0.3rem;">{{ violation.details }}</p>
+            {% endif %}
+            <p style="color: #555; font-size: 0.8rem; margin-top: 0.5rem;">
+                {{ violation.timestamp.strftime('%Y-%m-%d %H:%M:%S') }}
+            </p>
+        </div>
+        {% endfor %}
+    </div>
+    {% endfor %}
+{% else %}
+    <div class="card">
+        <p style="color: #888; text-align: center; padding: 2rem;">
+            No violations recorded yet. Run <code>dil scan</code> to start monitoring.
+        </p>
+    </div>
+{% endif %}
+
+<div style="margin-top: 2rem; padding: 1.5rem; background: #1a1a1a; border-radius: 8px;">
+    <h3 style="color: #00ff88; margin-bottom: 1rem;">Quick Start</h3>
+    <ol style="padding-left: 1.5rem; line-height: 2;">
+        <li>Install the Git hook: <code>dil install</code></li>
+        <li>Make changes to your documents</li>
+        <li>Commit them: <code>git commit -m "Updated docs"</code></li>
+        <li>Violations appear here automatically</li>
+    </ol>
+</div>
+{% endblock %}

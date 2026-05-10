@@ -1,0 +1,21 @@
+[rules]
+# Block commits if violations found
+block_on_violation = true
+
+# Severity levels: "error", "warning", "ignore"
+hallucinated_citations = "error"
+broken_cross_references = "error"
+table_structure = "warning"
+format_consistency = "warning"
+
+[rules.custom]
+# Forbidden phrases that trigger warnings
+forbidden_phrases = ["TODO", "FIXME", "PLACEHOLDER"]
+
+# Required sections for compliance documents
+required_sections = ["Introduction", "Methodology", "Conclusion"]
+
+[integrations]
+# Webhook URLs for violation alerts (premium feature)
+slack_webhook = ""
+discord_webhook = ""

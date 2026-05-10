@@ -1,0 +1,16 @@
+version: '3.8'
+
+services:
+  dil-dashboard:
+    build: .
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./dil.db:/app/dil.db
+      - ~/.gitconfig:/root/.gitconfig:ro
+    environment:
+      - STRIPE_SECRET_KEY=${STRIPE_SECRET_KEY}
+      - STRIPE_PUBLISHABLE_KEY=${STRIPE_PUBLISHABLE_KEY}
+      - STRIPE_WEBHOOK_SECRET=${STRIPE_WEBHOOK_SECRET}
+      - SECRET_KEY=${SECRET_KEY}
+    restart: unless-stopped
